@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ème Challenge - Apprenti Savant</title>
+    <!-- Importation de la police Google Fonts moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Arrière-plan dynamique / particules optionnelles via CSS -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Navigation Supérieure (Top Navigation) -->
+        <header class="glass-panel top-nav fade-in-up">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">4ème Challenge</span>
+            </div>
+            
+            <div class="user-profile">
+                <div class="level-info">
+                    <span class="level-badge">Niveau 5</span>
+                    <span class="level-title">Apprenti Savant</span>
+                </div>
+                <!-- Barre d'XP (Gamification) -->
+                <div class="xp-container" title="65% vers le Niveau 6">
+                    <div class="xp-bar">
+                        <div class="xp-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Zone Héro : Accueil et Inspiration -->
+            <section class="hero glass-panel fade-in-up" style="animation-delay: 0.1s;">
+                <div class="hero-header">
+                    <h1 id="greeting-title">Bonjour, Prêt à relever le défi ?</h1>
+                    <div id="local-time" class="time-display">--:--</div>
+                </div>
+                <p class="quote">"Le succès, c'est de tomber sept fois, et de se relever huit." – Proverbe japonais</p>
+            </section>
+
+            <!-- Layout principal : Grille + Espace de travail -->
+            <div class="dashboard-layout">
+                
+                <!-- Grille des matières -->
+                <section class="subjects-grid fade-in-up" style="animation-delay: 0.2s;">
+                    <!-- Carte Mathématiques -->
+                    <article class="subject-card glass-panel" data-subject="maths">
+                        <div class="card-header">
+                            <div class="icon-container neon-maths">
+                                <span class="emoji-icon">📐</span>
+                            </div>
+                            <h2>Maths</h2>
+                        </div>
+                        <div class="progress-wrapper">
+                            <span class="progress-text">Avancement: 75%</span>
+                            <div class="progress-bar neon-maths-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Carte Français -->
+                    <article class="subject-card glass-panel" data-subject="francais">
+                        <div class="card-header">
+                            <div class="icon-container neon-francais">
+                                <span class="emoji-icon">📖</span>
+                            </div>
+                            <h2>Français</h2>
+                        </div>
+                        <div class="progress-wrapper">
+                            <span class="progress-text">Avancement: 40%</span>
+                            <div class="progress-bar neon-francais-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Carte Anglais -->
+                    <article class="subject-card glass-panel" data-subject="anglais">
+                        <div class="card-header">
+                            <div class="icon-container neon-anglais">
+                                <span class="english-symbol" aria-hidden="true">EN</span>
+                            </div>
+                            <h2>Anglais</h2>
+                        </div>
+                        <div class="progress-wrapper">
+                            <span class="progress-text">Avancement: 0%</span>
+                            <div class="progress-bar neon-anglais-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Carte SVT -->
+                    <article class="subject-card glass-panel" data-subject="svt">
+                        <div class="card-header">
+                            <div class="icon-container neon-svt">
+                                <span class="emoji-icon">🧬</span>
+                            </div>
+                            <h2>SVT</h2>
+                        </div>
+                        <div class="progress-wrapper">
+                            <span class="progress-text">Avancement: 90%</span>
+                            <div class="progress-bar neon-svt-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Carte Physique-Chimie -->
+                    <article class="subject-card glass-panel" data-subject="physique">
+                        <div class="card-header">
+                            <div class="icon-container neon-physique">
+                                <span class="emoji-icon">🧪</span>
+                            </div>
+                            <h2>Physique-Chimie</h2>
+                        </div>
+                        <div class="progress-wrapper">
+                            <span class="progress-text">Avancement: 60%</span>
+                            <div class="progress-bar neon-physique-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Zone de travail dynamique -->
+                <section class="workspace glass-panel fade-in-up" id="workspace" style="animation-delay: 0.3s;">
+                    <div id="workspace-content" class="workspace-content">
+                        <!-- État par défaut (Vide) -->
+                        <div class="empty-state">
+                            <span class="pulse-icon">🎯</span>
+                            <h3>Sélectionne une matière</h3>
+                            <p>Clique sur une carte à gauche pour commencer l'entraînement.</p>
+                        </div>
+                    </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- Overlay Plein Écran pour le QCM -->
+<div id="quiz-overlay" class="quiz-overlay">
+    <div class="quiz-container glass-panel">
+        <div class="quiz-header">
+            <h2 id="quiz-title">Quiz</h2>
+            <button id="close-quiz-btn" class="close-btn" title="Fermer">&times;</button>
+        </div>
+        <div id="quiz-content" class="quiz-content">
+            <!-- Le contenu du QCM sera injecté ici dynamiquement -->
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
